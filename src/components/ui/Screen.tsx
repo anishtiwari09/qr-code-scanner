@@ -8,7 +8,7 @@ type Props = PropsWithChildren<{
   style?: ViewStyle;
 }>;
 
-export default function Screen({ children, style }: Props) {
+export function Screen({ children, style }: Props) {
   const theme = useTheme();
 
   return (

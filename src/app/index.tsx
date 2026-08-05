@@ -1,9 +1,7 @@
 import { router } from "expo-router";
 import { Alert, StyleSheet, View } from "react-native";
 
-import AppButton from "@/components/ui/app-button";
-import AppText from "@/components/ui/app-text";
-import Screen from "@/components/ui/screen";
+import { AppButton, Body, H1, Screen } from "@/components/ui";
 
 import { pickImage } from "@/services/image-picker";
 import { scanQrFromImage } from "@/services/image-qr-scanner";
@@ -47,15 +45,19 @@ export default function HomeScreen() {
   return (
     <Screen>
       <View style={styles.container}>
-        <AppText variant="displaySmall">QR Scanner</AppText>
+        <H1>QR Scanner</H1>
+
+        <Body style={styles.subtitle}>
+          Scan QR codes instantly using your camera or gallery.
+        </Body>
 
         <View style={styles.buttons}>
           <AppButton onPress={() => router.push("/Scanner")}>
             Scan QR Code
           </AppButton>
 
-          <AppButton mode="outlined" onPress={handleGalleryScan}>
-            Upload QR Image
+          <AppButton variant="outline" onPress={handleGalleryScan}>
+            Scan From Gallery
           </AppButton>
         </View>
       </View>
@@ -70,8 +72,12 @@ const styles = StyleSheet.create({
     padding: Spacing["2xl"],
   },
 
+  subtitle: {
+    marginTop: Spacing.md,
+  },
+
   buttons: {
-    marginTop: Spacing["3xl"],
+    marginTop: Spacing["4xl"],
     gap: Spacing.lg,
   },
 });

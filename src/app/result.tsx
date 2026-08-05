@@ -1,12 +1,11 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Alert, StyleSheet, View } from "react-native";
 
-import AppButton from "@/components/ui/app-button";
-import AppText from "@/components/ui/app-text";
-import Screen from "@/components/ui/screen";
-import { copyQrValue, openQr, parseQr, shareQrValue } from "@/features/qr";
+import { AppButton, AppCard, Body, H2, Screen } from "@/components/ui";
 
 import { Spacing } from "@/theme";
+
+import { copyQrValue, openQr, parseQr, shareQrValue } from "@/features/qr";
 
 export default function ResultScreen() {
   const { value } = useLocalSearchParams<{
@@ -15,23 +14,23 @@ export default function ResultScreen() {
 
   const parsed = parseQr(value);
 
-  const handleOpen = async () => {
+  async function handleOpen() {
     try {
       await openQr(parsed);
     } catch {
       Alert.alert("Unsupported", "Unable to open this QR code.");
     }
-  };
+  }
 
-  const handleCopy = async () => {
+  async function handleCopy() {
     await copyQrValue(parsed.value);
 
     Alert.alert("Copied", "Copied to clipboard.");
-  };
+  }
 
-  const handleShare = async () => {
+  async function handleShare() {
     await shareQrValue(parsed.value);
-  };
+  }
 
   return (
     <Screen>
@@ -43,20 +42,20 @@ export default function ResultScreen() {
       />
 
       <View style={styles.container}>
-        <AppText variant="headlineMedium">{parsed.title}</AppText>
+        <AppCard>
+          <H2>{parsed.title}</H2>
 
-        <AppText variant="bodyLarge" style={styles.value}>
-          {parsed.value}
-        </AppText>
+          <Body style={styles.value}>{parsed.value}</Body>
+        </AppCard>
 
-        <View style={styles.buttons}>
+        <View style={styles.actions}>
           <AppButton onPress={handleOpen}>Open</AppButton>
 
-          <AppButton mode="outlined" onPress={handleCopy}>
+          <AppButton variant="outline" onPress={handleCopy}>
             Copy
           </AppButton>
 
-          <AppButton mode="outlined" onPress={handleShare}>
+          <AppButton variant="ghost" onPress={handleShare}>
             Share
           </AppButton>
         </View>
@@ -75,8 +74,8 @@ const styles = StyleSheet.create({
     marginTop: Spacing.lg,
   },
 
-  buttons: {
-    marginTop: Spacing["3xl"],
+  actions: {
+    marginTop: Spacing["2xl"],
     gap: Spacing.lg,
   },
 });
