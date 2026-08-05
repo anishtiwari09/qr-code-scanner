@@ -30,3 +30,18 @@ export async function openQr(parsed: ParsedQr) {
       break;
   }
 }
+
+export function canOpenQr(type: QrType): boolean {
+  switch (type) {
+    case QrType.URL:
+    case QrType.UPI:
+    case QrType.EMAIL:
+    case QrType.PHONE:
+    case QrType.SMS:
+    case QrType.GEO:
+      return true;
+
+    default:
+      return false;
+  }
+}

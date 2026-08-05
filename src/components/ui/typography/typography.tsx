@@ -11,28 +11,56 @@ import { useTheme } from "react-native-paper";
 
 import { Typography } from "@/theme";
 
+type TextColor = "default" | "primary" | "secondary" | "error" | "success";
+
 type AppTextProps = PropsWithChildren<
   TextProps & {
+    color?: TextColor;
     style?: StyleProp<TextStyle>;
   }
 >;
 
-type VariantProps = AppTextProps & {
+type BaseTextProps = AppTextProps & {
   variant: TextStyle;
 };
 
-function BaseText({ children, style, variant, ...props }: VariantProps) {
+function BaseText({
+  children,
+  variant,
+  color = "default",
+  style,
+  ...props
+}: BaseTextProps) {
   const theme = useTheme();
+
+  const resolvedColor = (() => {
+    switch (color) {
+      case "primary":
+        return theme.colors.primary;
+
+      case "secondary":
+        return theme.colors.onSurfaceVariant;
+
+      case "error":
+        return theme.colors.error;
+
+      case "success":
+        return "#16A34A";
+
+      default:
+        return theme.colors.onSurface;
+    }
+  })();
 
   return (
     <Text
       {...props}
       style={[
         styles.base,
-        {
-          color: theme.colors.onBackground,
-        },
         variant,
+        {
+          color: resolvedColor,
+        },
         style,
       ]}
     >
