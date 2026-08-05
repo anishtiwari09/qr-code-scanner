@@ -1,4 +1,4 @@
-import { Alert } from "react-native";
+import { router } from "expo-router";
 
 import QrScanner from "@/components/scanner/qr-scanner";
 
@@ -6,9 +6,12 @@ export default function ScannerScreen() {
   return (
     <QrScanner
       onScan={(value) => {
-        console.log(value);
-
-        Alert.alert("QR Code", value);
+        router.push({
+          pathname: "/result",
+          params: {
+            value,
+          },
+        });
       }}
     />
   );
