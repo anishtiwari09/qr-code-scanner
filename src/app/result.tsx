@@ -3,11 +3,8 @@ import { Alert, StyleSheet, View } from "react-native";
 
 import AppButton from "@/components/ui/app-button";
 import AppText from "@/components/ui/app-text";
-import Screen from "@/components/ui/Screen";
-
-import { parseQr } from "@/services/qr-parser";
-
-import { copyQrValue, openQr, shareQrValue } from "@/services/qr-actions";
+import Screen from "@/components/ui/screen";
+import { copyQrValue, openQr, parseQr, shareQrValue } from "@/features/qr";
 
 import { Spacing } from "@/theme";
 

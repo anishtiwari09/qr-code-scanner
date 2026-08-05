@@ -1,4 +1,4 @@
-import { ParsedQr, QrType } from "@/types/qr";
+import { ParsedQr, QrType } from "../types/qr";
 
 export function parseQr(value: string): ParsedQr {
   const text = value.trim();

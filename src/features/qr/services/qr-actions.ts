@@ -3,7 +3,7 @@ import * as Linking from "expo-linking";
 
 import { Share } from "react-native";
 
-import { ParsedQr, QrType } from "@/types/qr";
+import { ParsedQr, QrType } from "../types/qr";
 
 export async function copyQrValue(value: string) {
   await Clipboard.setStringAsync(value);

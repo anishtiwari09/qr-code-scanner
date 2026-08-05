@@ -3,7 +3,7 @@ import { Alert, StyleSheet, View } from "react-native";
 
 import AppButton from "@/components/ui/app-button";
 import AppText from "@/components/ui/app-text";
-import Screen from "@/components/ui/Screen";
+import Screen from "@/components/ui/screen";
 
 import { pickImage } from "@/services/image-picker";
 import { scanQrFromImage } from "@/services/image-qr-scanner";
@@ -50,7 +50,7 @@ export default function HomeScreen() {
         <AppText variant="displaySmall">QR Scanner</AppText>
 
         <View style={styles.buttons}>
-          <AppButton onPress={() => router.push("/scanner")}>
+          <AppButton onPress={() => router.push("/Scanner")}>
             Scan QR Code
           </AppButton>
 
