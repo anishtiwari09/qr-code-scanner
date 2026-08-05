@@ -1,7 +1,14 @@
-import { Stack, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { Alert, StyleSheet, View } from "react-native";
 
-import { AppButton, AppCard, Body, H2, Screen } from "@/components/ui";
+import {
+  AppButton,
+  AppCard,
+  AppHeader,
+  Body,
+  H2,
+  Screen,
+} from "@/components/ui";
 
 import { Spacing } from "@/theme";
 
@@ -34,12 +41,7 @@ export default function ResultScreen() {
 
   return (
     <Screen>
-      <Stack.Screen
-        options={{
-          title: "QR Result",
-          headerShown: true,
-        }}
-      />
+      <AppHeader title="QR Result" />
 
       <View style={styles.container}>
         <AppCard>

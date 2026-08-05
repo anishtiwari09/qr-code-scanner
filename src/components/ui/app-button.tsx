@@ -32,19 +32,45 @@ export function AppButton({
 
   const resolvedButtonColor =
     buttonColor ??
-    (variant === "secondary"
-      ? theme.colors.secondaryContainer
-      : theme.colors.primary);
+    (() => {
+      switch (variant) {
+        case "secondary":
+          return theme.colors.secondaryContainer;
+
+        case "primary":
+          return theme.colors.primary;
+
+        default:
+          return undefined;
+      }
+    })();
 
   const resolvedTextColor =
     textColor ??
-    (variant === "secondary" ? theme.colors.onSecondaryContainer : undefined);
+    (() => {
+      switch (variant) {
+        case "primary":
+          return theme.colors.onPrimary;
+
+        case "secondary":
+          return theme.colors.onSecondaryContainer;
+
+        case "outline":
+          return theme.colors.primary;
+
+        case "ghost":
+          return theme.colors.primary;
+
+        default:
+          return theme.colors.onPrimary;
+      }
+    })();
 
   return (
     <Button
       {...props}
       mode={mode}
-      buttonColor={mode === "contained" ? resolvedButtonColor : undefined}
+      buttonColor={resolvedButtonColor}
       textColor={resolvedTextColor}
       style={[fullWidth && styles.fullWidth, style]}
       contentStyle={[styles.content, contentStyle]}
@@ -60,6 +86,6 @@ const styles = StyleSheet.create({
   },
 
   content: {
-    height: 52,
+    height: 54,
   },
 });
