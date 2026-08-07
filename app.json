@@ -3,13 +3,14 @@
     "name": "QR Scanner",
     "slug": "qr-scanner-app",
     "version": "1.0.0",
+    "newArchEnabled": true,
     "orientation": "portrait",
     "scheme": "qrscannerapp",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/images/icon.png",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.qrscannerapp"
+      "bundleIdentifier": "in.devanish.qrscanner"
     },
     "android": {
       "adaptiveIcon": {
@@ -17,7 +18,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.qrscannerapp"
+      "package": "in.devanish.qrscanner"
     },
     "web": {
       "output": "static",
@@ -39,6 +40,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c83d12eb-3c1b-44fb-9101-f639f2821693"
+      }
     }
   }
 }
